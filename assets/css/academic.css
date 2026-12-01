@@ -101,10 +101,13 @@ a:hover { text-decoration: underline; }
 img { max-width: 100%; height: auto; }
 
 .count {
+  margin-left: 2px;
   font-family: var(--sans);
-  font-size: .78em;
+  /* 固定像素而非 em：年份字号改小后，.78em 会小到看不清 */
+  font-size: 11px;
   font-weight: normal;
-  color: var(--ink-soft);
+  letter-spacing: 0;
+  color: #9aa1a9;
 }
 
 /* ---------- 3. The paper sheet ------------------------------------------- */
@@ -198,24 +201,41 @@ img { max-width: 100%; height: auto; }
 
 .index-block { margin-top: 8px; }
 
+/* 章节标题用墨色而不是蓝色：蓝色留给「可点击」，标题不是链接，
+   染成蓝色会让页面上一半的蓝色都不是可点的东西，重点就被稀释了。
+   层级改由字号 + 加粗 + 下划线承担。 */
 .sec-title {
-  margin: 34px 0 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--rule);
+  margin: 38px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-strong);
   font-family: var(--sans);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: var(--w-head);
-  color: var(--accent);
+  letter-spacing: .5px;
+  color: var(--ink);
   text-align: left;
 }
 
+/* 年份是「区块标签」而不是一条内容。参考站（USTC 刘利刚主页）的做法很朴素：
+   用一条横线硬切区块，标题用深色加粗。之前把年份做成浅灰小字是想让它消失，
+   结果整列更糊 —— 分组需要的是一条边界，不是一个更淡的颜色。 */
 .year-title {
-  margin: 22px 0 6px;
+  margin: 30px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
   font-family: var(--sans);
-  font-size: 15px;
-  font-weight: var(--w-ui);
+  font-size: 13px;
+  font-weight: var(--w-head);
+  letter-spacing: 1px;
   color: var(--ink);
   text-align: left;
+}
+/* 紧跟在「文章索引」后面的第一个年份：上面已经有 sec-title 的下划线了，
+   再画一条就成了双线 */
+.sec-title + .year-title {
+  margin-top: 16px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .tag-cloud {
@@ -223,24 +243,20 @@ img { max-width: 100%; height: auto; }
   text-align: left;
 }
 
+/* 标签原来是带边框 + 浅底的胶囊。一屏几十个时，那些小方框会碎成一片，
+   是"看着累"的主要来源之一。改成无框纯文字流：蓝色表示可点击，hover 才给下划线。 */
 .tag-link {
   display: inline-block;
-  margin: 0 8px 8px 0;
-  padding: 2px 10px;
-  border: 1px solid #dbe2e9;
-  border-radius: 2px;
-  background: #f2f5f8;
+  margin: 0 15px 6px 0;
   font-family: var(--sans);
-  font-size: 12.5px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.9;
   color: var(--accent);
 }
 .tag-link:visited { color: var(--accent); }
 .tag-link:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  text-decoration: none;
+  color: var(--link);
+  text-decoration: underline;
 }
 
 .site-foot {
@@ -269,9 +285,9 @@ img { max-width: 100%; height: auto; }
   display: flex;
   align-items: baseline;
   gap: 6px;
-  padding: 3px 0;
+  padding: 5px 0;
   color: var(--ink);
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.75;
 }
 .post-link:hover { color: var(--link); text-decoration: none; }
@@ -283,13 +299,15 @@ img { max-width: 100%; height: auto; }
   top: -.32em;
   flex: 1 1 auto;
   min-width: 20px;
-  border-bottom: 1px dotted var(--rule-strong);
+  /* 引导线只做对齐辅助，不该被看见；但也不能压到完全消失 ——
+     一个年份十几行时，没有这条线，眼睛容易在「标题」和右侧日期之间看串行。 */
+  border-bottom: 1px dotted #cfd6dd;
 }
 
 .post-date {
   flex: 0 0 auto;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -347,26 +365,30 @@ img { max-width: 100%; height: auto; }
 }
 
 .doc-author {
-  margin: 18px 0 0;
-  font-size: 16px;
+  margin: 16px 0 0;
+  font-size: 15px;
   color: var(--ink);
 }
 
+/* 这行是「本站网址」，里面虽然是个 <a> 但语义上不是导航。
+   之前跟着链接默认色走成了蓝色，在标题下方抢戏 —— 改成灰，hover 才提示可点。 */
 .doc-affil {
-  margin: 2px 0 0;
-  font-size: 14px;
-  color: var(--ink-soft);
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: #9aa1a9;
 }
+.doc-affil a { color: inherit; }
+.doc-affil a:hover { color: var(--link); text-decoration: underline; }
 
 .doc-date {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
 .doc-tags {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   text-align: center;
 }
 
@@ -379,25 +401,28 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- 8. Table of contents ----------------------------------------- */
 
+/* 目录原来是「全包围边框 + 3px 蓝条 + 浅底」，在第一屏占了近 250px，
+   而且四边框让它像个独立的盒子，比正文还重。减重：去掉外框、蓝条收细、
+   padding 和字号收紧，只留左侧竖线做锚点。 */
 .doc-toc {
   max-width: var(--text-width);
-  margin: 0 auto 30px;
+  margin: 0 auto 28px;
   padding: 0;
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  background: #f7f9fb;
+  border: 0;
+  border-left: 2px solid var(--accent);
+  background: #f8fafb;
   text-align: left;
 }
 .doc-toc[hidden] { display: none; }
 
 .toc-title {
   margin: 0;
-  padding: 12px 22px;
+  padding: 10px 18px;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: var(--w-ui);
-  letter-spacing: 3px;
-  color: var(--accent);
+  letter-spacing: 2px;
+  color: var(--ink-soft);
   cursor: pointer;
   list-style: none;
 }
@@ -411,24 +436,24 @@ img { max-width: 100%; height: auto; }
 .doc-toc:not([open]) .toc-title::after { content: "\25B8"; }
 
 .toc-body {
-  max-height: 320px;
-  padding: 0 22px 14px;
+  max-height: 300px;
+  padding: 0 18px 12px;
   overflow-y: auto;
   border-top: 1px solid var(--rule);
 }
 
 .toc-list {
-  margin: 8px 0 0;
-  padding-left: 22px;
-  font-size: 14.5px;
-  line-height: 1.8;
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.75;
 }
-.toc-list > li { margin: 4px 0; }
+.toc-list > li { margin: 3px 0; }
 
 .toc-sub {
   margin: 2px 0 4px;
   padding-left: 1.5em;
-  font-size: 13.5px;
+  font-size: 12.5px;
   list-style: circle;
 }
 .toc-sub li { margin: 1px 0; }

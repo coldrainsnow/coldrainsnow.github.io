@@ -33,9 +33,11 @@
   --accent:       #1f5c8b;
   --accent-dark:  #143d5c;
   /* 链接用标准学术蓝；visited 只做去饱和处理，保持同色系，
-     不再用品红 —— 那是 Word 默认色，和"严肃"不沾边。 */
+     不再用品红 —— 那是 Word 默认色，和"严肃"不沾边。
+     visited 取中性冷灰而不是蓝灰：蓝灰在文章列表里像"褪色的浅蓝"，
+     整列读过的标题会显得发灰发脏；中性灰只表达"读过"，不带色相。 */
   --link:         #0b5394;
-  --link-visited: #55688a;
+  --link-visited: #4b5563;
   --rule:         #d8dde3;
   --rule-strong:  #b6bec7;
   --code-bg:      #f6f8fa;

@@ -22,29 +22,32 @@
 /* ---------- 1. Design tokens --------------------------------------------- */
 
 :root {
-  /* 冷灰工作台 + 纯白纸张。不用任何暖调，避免"文艺"观感。 */
-  --desk:         #dde2e7;
-  --paper:        #ffffff;
-  /* 墨色取近黑偏冷（#24292f 一族），而不是暖褐。
-     纯黑在长段落里太刺眼，这个灰度是正文的最优点。 */
-  --ink:          #22262b;
-  --ink-soft:     #656c76;
-  /* 学术风收敛之后，标题和标签都不再用彩色，这两个 token 只作备用强调色。
-     页面上真正带颜色的只剩链接（--link）和代码高亮。 */
-  --accent:       #1f5c8b;
-  --accent-dark:  #143d5c;
+  /* 色温：整页往「书页」方向偏暖一档 —— 米白纸、暖灰线、暖墨色。
+     之前全套冷灰（纸 #fff、线 #d8dde3、墨 #22262b）看久了像一张屏幕截图，
+     冷得没有阅读欲。暖得很克制，不会滑向"文艺"。
+     工作台保持中性灰，让米白的纸张浮出来。 */
+  --desk:         #e3e1dc;
+  --paper:        #fbf9f4;
+  /* 墨色取近黑偏暖，而不是纯黑：纯黑在长段落里太刺眼，
+     偏暖的黑和米白纸放在一起更像印刷体。 */
+  --ink:          #232120;
+  --ink-soft:     #6a6560;
+  /* 标题蓝：#143d5c 太深，和正文的暖墨色几乎分不出来（用户反馈"差别不大"）。
+     提到 #1a63a8 —— 明度比墨色高出一大截，色相也明确，一眼能看出"这是标题"。
+     深蓝 #14599c 留作 hover / 需要更沉时的备用。 */
+  --accent:       #1a63a8;
+  --accent-dark:  #14599c;
   /* 链接用标准学术蓝；visited 只做去饱和处理，保持同色系，
      不再用品红 —— 那是 Word 默认色，和"严肃"不沾边。
-     visited 取中性冷灰而不是蓝灰：蓝灰在文章列表里像"褪色的浅蓝"，
-     整列读过的标题会显得发灰发脏；中性灰只表达"读过"，不带色相。
-     明度再压到 #8b939c：和近黑正文拉开距离，一眼能分出读过与否。 */
+     visited 取中性灰而不是蓝灰：蓝灰在文章列表里像"褪色的浅蓝"，
+     整列读过的标题会显得发灰发脏；中性灰只表达"读过"，不带色相。 */
   --link:         #0b5394;
-  --link-visited: #8b939c;
-  --rule:         #d8dde3;
-  --rule-strong:  #b6bec7;
-  --code-bg:      #f6f8fa;
-  --code-border:  #d8dee4;
-  --mark-bg:      #fff5cc;
+  --link-visited: #8f8a84;
+  --rule:         #e0dcd4;
+  --rule-strong:  #c6c1b7;
+  --code-bg:      #f6f3ed;
+  --code-border:  #e2ded6;
+  --mark-bg:      #fff3c4;
 
   /* 中文栈：Windows 走系统自带的「微软雅黑」；Apple 设备上没有雅黑，
      会自动跳过、落到系统「苹方」；其它平台再依次试 HarmonyOS Sans /
@@ -109,7 +112,7 @@ img { max-width: 100%; height: auto; }
   font-size: 11px;
   font-weight: normal;
   letter-spacing: 0;
-  color: #9aa1a9;
+  color: #a09a93;
 }
 
 /* ---------- 3. The paper sheet ------------------------------------------- */
@@ -197,9 +200,8 @@ img { max-width: 100%; height: auto; }
 
 .index-block { margin-top: 8px; }
 
-/* 章节标题用墨色而不是蓝色：蓝色留给「可点击」，标题不是链接，
-   染成蓝色会让页面上一半的蓝色都不是可点的东西，重点就被稀释了。
-   层级改由字号 + 加粗 + 下划线承担。 */
+/* 章节标题用 #1a63a8，和正文墨色拉开明度差。
+   和链接的 #0b5394 同色系但更亮 —— 标题更大更粗，不会和链接混。 */
 .sec-title {
   margin: 38px 0 10px;
   padding-bottom: 8px;
@@ -208,7 +210,7 @@ img { max-width: 100%; height: auto; }
   font-size: 17px;
   font-weight: var(--w-head);
   letter-spacing: .5px;
-  color: var(--ink);
+  color: var(--accent);
   text-align: left;
 }
 
@@ -311,7 +313,7 @@ img { max-width: 100%; height: auto; }
   min-width: 20px;
   /* 引导线只做对齐辅助，不该被看见；但也不能压到完全消失 ——
      一个年份十几行时，没有这条线，眼睛容易在「标题」和右侧日期之间看串行。 */
-  border-bottom: 1px dotted #cfd6dd;
+  border-bottom: 1px dotted #d5cfc6;
 }
 
 .post-date {
@@ -333,7 +335,7 @@ img { max-width: 100%; height: auto; }
   padding: .9em 1.2em;
   border: 1px dashed var(--rule-strong);
   border-radius: 0;
-  background: #f7f9fb;
+  background: #faf7f1;
   color: var(--ink-soft);
   font-size: 15px;
   text-indent: 0;
@@ -441,25 +443,28 @@ img { max-width: 100%; height: auto; }
   border-top: 1px solid var(--rule);
 }
 
+/* 目录不用列表序号：文章标题本身常带手写编号（"1. bind1st…"），
+   <ol> 再自动编号就变成 "1. 1.bind1st…"。层级只靠缩进和细竖线表达。 */
 .toc-list {
   margin: 6px 0 0;
-  padding-left: 18px;
+  padding-left: 0;
+  list-style: none;
   font-size: 13.5px;
   line-height: 1.75;
 }
 .toc-list > li { margin: 3px 0; }
 
 .toc-sub {
-  margin: 2px 0 4px;
-  padding-left: 1.5em;
+  margin: 2px 0 4px .3em;
+  padding-left: .9em;
+  border-left: 1px solid var(--rule);
   font-size: 12.5px;
-  list-style: circle;
+  list-style: none;
 }
 .toc-sub li { margin: 1px 0; }
 /* third level: `###` nested under a `##` */
 .toc-sub .toc-sub {
   font-size: 12.5px;
-  list-style: square;
 }
 
 .toc-list a { color: var(--ink); }
@@ -514,18 +519,17 @@ img { max-width: 100%; height: auto; }
   scroll-margin-top: 24px;
 }
 
-/* 配色层级随字号递减，但全部落在「墨色」一族：h1 纯墨、h2 纯墨、h3 深灰。
-   原来三级都是蓝色系，页面上蓝色既表示「可点击」又表示「标题」，
-   语义就糊了。现在蓝色只属于链接，标题靠字号和字重分层。 */
+/* 标题统一用 #1a63a8：层级靠字号和字重承担，不靠"谁更深"。
+   之前 h1 用更深的海军蓝，结果和正文墨色几乎同色，标题读起来"沉"进段落里。 */
 .doc-body h1 {
   margin: 2em 0 .8em;
   padding-bottom: .3em;
   border-bottom: 1px solid var(--rule);
   font-size: 22px;
-  color: var(--ink);
+  color: var(--accent);
 }
-.doc-body h2 { margin: 1.8em 0 .7em; font-size: 20px; color: var(--ink); }
-.doc-body h3 { margin: 1.6em 0 .6em; font-size: 17.5px; color: #3f4650; }
+.doc-body h2 { margin: 1.8em 0 .7em; font-size: 20px; color: var(--accent); }
+.doc-body h3 { margin: 1.6em 0 .6em; font-size: 17.5px; color: #3d3936; }
 .doc-body h4 { margin: 1.4em 0 .5em; font-size: 16.5px; color: var(--ink); }
 .doc-body h5,
 .doc-body h6 { margin: 1.2em 0 .5em; font-size: 15.5px; color: var(--ink-soft); }
@@ -626,8 +630,8 @@ img { max-width: 100%; height: auto; }
   width: 1%;
   padding: .9em .7em .9em 1em;
   border-right: 1px solid var(--code-border);
-  background: #eef1f4;
-  color: #a8b0b8;
+  background: #f0ece4;
+  color: #a8a29a;
   text-align: right;
   user-select: none;
   -webkit-user-select: none;
@@ -635,15 +639,15 @@ img { max-width: 100%; height: auto; }
 .doc-body .highlight .rouge-gutter pre { padding: 0; }
 .doc-body .highlight .rouge-code { padding: .9em 1.1em; }
 
-/* Rouge token palette — 冷调、四色相（蓝 / 青 / 绿 / 橙）+ 灰，
+/* Rouge token palette — 四色相（蓝 / 青 / 绿 / 橙）+ 灰，
    去掉原来的紫和暖褐。关键字用深蓝加粗，是理工文档里最常见的处理。 */
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf,
-.highlight .c1, .highlight .cs { color: #7a828a; font-style: italic; }
+.highlight .c1, .highlight .cs { color: #7d7873; font-style: italic; }
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp,
 .highlight .kr { color: #0b3d91; font-weight: bold; }
 .highlight .kt { color: #00637a; }
-.highlight .o, .highlight .ow { color: #4a5158; }
-.highlight .p, .highlight .pi { color: #4a5158; }
+.highlight .o, .highlight .ow { color: #4f4a45; }
+.highlight .p, .highlight .pi { color: #4f4a45; }
 .highlight .n, .highlight .na, .highlight .nb, .highlight .bp, .highlight .nc,
 .highlight .no, .highlight .nd, .highlight .ni, .highlight .ne, .highlight .nf,
 .highlight .fm, .highlight .nl, .highlight .nn, .highlight .nx, .highlight .py,
@@ -659,7 +663,7 @@ img { max-width: 100%; height: auto; }
 .highlight .gh { color: #0b3d91; font-weight: bold; }
 .highlight .gu { color: #0b5394; font-weight: bold; }
 .highlight .err { color: #a4262c; }
-.highlight .lineno { color: #a8b0b8; }
+.highlight .lineno { color: #a8a29a; }
 
 /* ---------- 11. Tables, quotes, prompts, images -------------------------- */
 

@@ -22,33 +22,39 @@
 /* ---------- 1. Design tokens --------------------------------------------- */
 
 :root {
-  --desk:         #ddddeb;
+  /* 冷灰工作台 + 纯白纸张。不用任何暖调，避免"文艺"观感。 */
+  --desk:         #dde2e7;
   --paper:        #ffffff;
-  --ink:          #57524c;
-  --ink-soft:     #857f78;
-  --accent:       #6293a2;
-  --accent-dark:  #4b7a88;
-  --link:         #0563c1;
-  --link-visited: #954f72;
-  --rule:         #e4e2df;
-  --rule-strong:  #cfccc7;
-  --code-bg:      #f7f7f5;
-  --code-border:  #e6e4e0;
-  --mark-bg:      #fff6d5;
+  /* 墨色取近黑偏冷（#24292f 一族），而不是暖褐。
+     纯黑在长段落里太刺眼，这个灰度是正文的最优点。 */
+  --ink:          #22262b;
+  --ink-soft:     #656c76;
+  /* 强调色：学术深蓝。h1 用亮一档，h2/h3 用暗一档，形成层级递减。 */
+  --accent:       #1f5c8b;
+  --accent-dark:  #143d5c;
+  /* 链接用标准学术蓝；visited 只做去饱和处理，保持同色系，
+     不再用品红 —— 那是 Word 默认色，和"严肃"不沾边。 */
+  --link:         #0b5394;
+  --link-visited: #55688a;
+  --rule:         #d8dde3;
+  --rule-strong:  #b6bec7;
+  --code-bg:      #f6f8fa;
+  --code-border:  #d8dee4;
+  --mark-bg:      #fff5cc;
 
-  /* 苹方风格中文栈
-     - Apple 设备：直接用系统「苹方 PingFang SC」
-     - 其它平台：用 MiSans 网页字体（小米开源，见 _layouts/default.html），
-       它和苹方一样方正、几何感强
-     - 最后才回落到系统黑体（Windows 的微软雅黑等） */
-  --sans: "PingFang SC", "MiSans VF", MiSans, "HarmonyOS Sans SC",
-          "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", "微软雅黑",
-          system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* 中文栈：Windows 走系统自带的「微软雅黑」；Apple 设备上没有雅黑，
+     会自动跳过、落到系统「苹方」；其它平台再依次试 HarmonyOS Sans /
+     思源黑体 / Noto Sans SC。
+     全部是系统字体，不加载任何网页字体 —— 首屏更快，也不受 CDN 波动影响。 */
+  --sans: "Microsoft YaHei", "微软雅黑", "PingFang SC", "HarmonyOS Sans SC",
+          "Source Han Sans SC", "Noto Sans SC", system-ui, -apple-system,
+          "Segoe UI", Roboto, sans-serif;
   --mono: "Cascadia Mono", "JetBrains Mono", Consolas, "Liberation Mono", Menlo,
           "Courier New", monospace;
 
-  /* 字重档位。MiSans VF 是可变字体（150–700），
-     所以 500 / 600 都是真实字重，不会被浏览器合成加粗。 */
+  /* 字重档位。微软雅黑只有 400 / 700 两档（另有 Light 300），
+     所以 --w-ui 的 500 实际会落到 Regular、--w-head 的 600 会落到 Bold，
+     这是 CSS 字重匹配规则的结果，不是写错。 */
   --w-body: 400; /* 正文 */
   --w-ui:   500; /* 导航、日期、标签等小字 */
   --w-head: 600; /* 标题 */
@@ -111,7 +117,10 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: var(--paper-pad);
   background: var(--paper);
-  box-shadow: 0 0 4px 4px rgba(0, 0, 0, .3);
+  /* 原来是 0 0 4px 4px rgba(0,0,0,.3) 的重光晕，像贴纸。
+     换成两层：一层贴边细阴影定轮廓，一层大范围柔光定层次。 */
+  box-shadow: 0 1px 2px rgba(16, 24, 32, .10),
+              0 10px 28px rgba(16, 24, 32, .09);
 }
 
 /* ---------- 4. Top navigation -------------------------------------------- */
@@ -216,9 +225,9 @@ img { max-width: 100%; height: auto; }
   display: inline-block;
   margin: 0 8px 8px 0;
   padding: 2px 10px;
-  border: 1px solid #dde7ea;
+  border: 1px solid #dbe2e9;
   border-radius: 2px;
-  background: #f1f5f6;
+  background: #f2f5f8;
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1.7;
@@ -294,7 +303,7 @@ img { max-width: 100%; height: auto; }
   padding: .9em 1.2em;
   border: 1px dashed var(--rule-strong);
   border-radius: 3px;
-  background: #fafafa;
+  background: #f7f9fb;
   color: var(--ink-soft);
   font-size: 15px;
   text-indent: 0;
@@ -306,7 +315,7 @@ img { max-width: 100%; height: auto; }
   background: var(--code-bg);
   font-family: var(--mono);
   font-size: .88em;
-  color: #9b4a3a;
+  color: #a03030;
 }
 
 /* ---------- 7. Article header block -------------------------------------- */
@@ -374,7 +383,7 @@ img { max-width: 100%; height: auto; }
   padding: 0;
   border: 1px solid var(--rule);
   border-left: 3px solid var(--accent);
-  background: #f8f9fa;
+  background: #f7f9fb;
   text-align: left;
 }
 .doc-toc[hidden] { display: none; }
@@ -482,16 +491,19 @@ img { max-width: 100%; height: auto; }
 /* `#` is the top level inside an article, so it carries the section rule that
    used to sit on `##`. The scale then descends 22 → 19 → 17.5 → 16.5 → 15.5,
    i.e. every level stays at or above the 16.5px body size — before this change
-   `###` was exactly body size and `####` was smaller than the body text. */
+   `###` was exactly body size and `####` was smaller than the body text.
+
+   配色层级也随字号递减：h1 最深（海军蓝）、h2 中（学术蓝）、h3 最浅（蓝灰），
+   越往下越贴近正文墨色。原来 h1 比 h2 还亮，和"一级最重"的直觉相反。 */
 .doc-body h1 {
   margin: 2em 0 .8em;
   padding-bottom: .3em;
   border-bottom: 1px solid var(--rule);
   font-size: 22px;
-  color: var(--accent);
+  color: var(--accent-dark);
 }
-.doc-body h2 { margin: 1.8em 0 .7em; font-size: 19px; color: var(--accent-dark); }
-.doc-body h3 { margin: 1.6em 0 .6em; font-size: 17.5px; color: var(--accent-dark); }
+.doc-body h2 { margin: 1.8em 0 .7em; font-size: 19px; color: var(--accent); }
+.doc-body h3 { margin: 1.6em 0 .6em; font-size: 17.5px; color: #2a4a63; }
 .doc-body h4 { margin: 1.4em 0 .5em; font-size: 16.5px; color: var(--ink); }
 .doc-body h5,
 .doc-body h6 { margin: 1.2em 0 .5em; font-size: 15.5px; color: var(--ink-soft); }
@@ -508,7 +520,7 @@ img { max-width: 100%; height: auto; }
 .doc-body a:hover { text-decoration: underline; }
 
 .doc-body mark { padding: 0 .15em; background: var(--mark-bg); }
-.doc-body strong { color: #3f3b36; font-weight: var(--w-head); }
+.doc-body strong { color: #11151a; font-weight: var(--w-head); }
 .doc-body hr {
   margin: 2em 0;
   border: 0;
@@ -532,7 +544,7 @@ img { max-width: 100%; height: auto; }
   background: var(--code-bg);
   font-family: var(--mono);
   font-size: .875em;
-  color: #9b4a3a;
+  color: #a03030;
 }
 
 .doc-body pre {
@@ -547,7 +559,7 @@ img { max-width: 100%; height: auto; }
   line-height: 1.65;
   text-align: left;
   text-indent: 0;
-  color: #3f3b37;
+  color: #22262b;
 }
 
 .doc-body pre code {
@@ -590,8 +602,8 @@ img { max-width: 100%; height: auto; }
   width: 1%;
   padding: .9em .7em .9em 1em;
   border-right: 1px solid var(--code-border);
-  background: #f1f1ee;
-  color: #b3aea8;
+  background: #eef1f4;
+  color: #a8b0b8;
   text-align: right;
   user-select: none;
   -webkit-user-select: none;
@@ -599,30 +611,31 @@ img { max-width: 100%; height: auto; }
 .doc-body .highlight .rouge-gutter pre { padding: 0; }
 .doc-body .highlight .rouge-code { padding: .9em 1.1em; }
 
-/* Rouge token palette — muted, print-friendly */
+/* Rouge token palette — 冷调、四色相（蓝 / 青 / 绿 / 橙）+ 灰，
+   去掉原来的紫和暖褐。关键字用深蓝加粗，是理工文档里最常见的处理。 */
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf,
-.highlight .c1, .highlight .cs { color: #9a948c; font-style: italic; }
+.highlight .c1, .highlight .cs { color: #7a828a; font-style: italic; }
 .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp,
-.highlight .kr { color: #8a4b8a; font-weight: bold; }
-.highlight .kt { color: #2f6f8f; }
-.highlight .o, .highlight .ow { color: #6b635b; }
-.highlight .p, .highlight .pi { color: #6b635b; }
+.highlight .kr { color: #0b3d91; font-weight: bold; }
+.highlight .kt { color: #00637a; }
+.highlight .o, .highlight .ow { color: #4a5158; }
+.highlight .p, .highlight .pi { color: #4a5158; }
 .highlight .n, .highlight .na, .highlight .nb, .highlight .bp, .highlight .nc,
 .highlight .no, .highlight .nd, .highlight .ni, .highlight .ne, .highlight .nf,
 .highlight .fm, .highlight .nl, .highlight .nn, .highlight .nx, .highlight .py,
-.highlight .nt, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #3f3b37; }
-.highlight .nc, .highlight .nn, .highlight .nf, .highlight .fm { color: #2f6f8f; }
+.highlight .nt, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #22262b; }
+.highlight .nc, .highlight .nn, .highlight .nf, .highlight .fm { color: #00637a; }
 .highlight .s, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .dl,
 .highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si,
-.highlight .sx, .highlight .sr, .highlight .s1, .highlight .ss { color: #3f7a3f; }
+.highlight .sx, .highlight .sr, .highlight .s1, .highlight .ss { color: #2f6b3f; }
 .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi,
 .highlight .mo, .highlight .il { color: #a05a2c; }
-.highlight .gd { color: #a33; }
-.highlight .gi { color: #3a7a3a; }
-.highlight .gh { color: #2f6f8f; font-weight: bold; }
-.highlight .gu { color: #8a4b8a; font-weight: bold; }
-.highlight .err { color: #a33; }
-.highlight .lineno { color: #b3aea8; }
+.highlight .gd { color: #a4262c; }
+.highlight .gi { color: #1f7a3f; }
+.highlight .gh { color: #0b3d91; font-weight: bold; }
+.highlight .gu { color: #0b5394; font-weight: bold; }
+.highlight .err { color: #a4262c; }
+.highlight .lineno { color: #a8b0b8; }
 
 /* ---------- 11. Tables, quotes, prompts, images -------------------------- */
 
@@ -639,18 +652,18 @@ img { max-width: 100%; height: auto; }
   text-align: left;
 }
 .doc-body thead th {
-  background: #f1f5f6;
+  background: #eef1f4;
   font-family: var(--sans);
   font-size: .95em;
 }
-.doc-body tbody tr:nth-child(even) { background: #fafafa; }
+.doc-body tbody tr:nth-child(even) { background: #f8fafb; }
 
 .doc-body blockquote {
   margin: 1.2em 0;
   padding: .55em 1.2em;
   border-left: 3px solid var(--accent);
-  background: #f8fafb;
-  color: #5d5a55;
+  background: #f7f9fb;
+  color: #4a5158;
 }
 .doc-body blockquote p { margin: .35em 0; }
 
@@ -662,11 +675,13 @@ img { max-width: 100%; height: auto; }
   padding: .7em 1.1em;
   border-left: 3px solid var(--accent);
   border-radius: 0 2px 2px 0;
-  background: #f2f7f8;
+  background: #f1f6fa;
 }
-.doc-body .prompt-info    { border-left-color: #5b8fd0; background: #f1f6fc; }
-.doc-body .prompt-warning { border-left-color: #d9a441; background: #fdf8ee; }
-.doc-body .prompt-danger  { border-left-color: #c8593f; background: #fcf1ee; }
+/* tip 走青绿、info 走蓝，否则两个蓝色块在页面上分不出来 */
+.doc-body .prompt-tip     { border-left-color: #0f6b73; background: #f0f7f7; }
+.doc-body .prompt-info    { border-left-color: #2f6fb0; background: #eff5fb; }
+.doc-body .prompt-warning { border-left-color: #b8860b; background: #fdf8e9; }
+.doc-body .prompt-danger  { border-left-color: #b03a2e; background: #fbf1ef; }
 
 .doc-body img {
   display: block;
@@ -723,7 +738,7 @@ img { max-width: 100%; height: auto; }
   padding: 0;
   border: 1px solid var(--rule-strong);
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   color: var(--accent);
   font-family: var(--sans);
   font-size: 18px;

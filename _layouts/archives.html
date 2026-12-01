@@ -11,10 +11,15 @@ layout: default
     </header>
     <hr class="doc-rule" />
 
-    <div class="doc-body">
+    {%- comment -%}
+      这里原来套了一层 .doc-body，结果年份继承了正文 h2 的蓝色、列表继承了
+      正文 ul 的 2.2em 缩进，和首页完全是两套观感。改用首页同款的
+      .index-block / .year-title / .post-list。
+    {%- endcomment -%}
+    <section class="index-block archive-list">
       {%- assign posts_by_year = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' -%}
       {%- for year in posts_by_year -%}
-        <h2 id="year-{{ year.name }}">{{ year.name }} <span class="count">{{ year.items | size }}</span></h2>
+        <h2 class="year-title" id="year-{{ year.name }}">{{ year.name }} <span class="count">{{ year.items | size }}</span></h2>
         <ul class="post-list">
           {%- for post in year.items -%}
             <li class="post-item">
@@ -27,6 +32,6 @@ layout: default
           {%- endfor -%}
         </ul>
       {%- endfor -%}
-    </div>
+    </section>
   </article>
 </div>

@@ -29,15 +29,17 @@
      纯黑在长段落里太刺眼，这个灰度是正文的最优点。 */
   --ink:          #22262b;
   --ink-soft:     #656c76;
-  /* 强调色：学术深蓝。h1 用亮一档，h2/h3 用暗一档，形成层级递减。 */
+  /* 学术风收敛之后，标题和标签都不再用彩色，这两个 token 只作备用强调色。
+     页面上真正带颜色的只剩链接（--link）和代码高亮。 */
   --accent:       #1f5c8b;
   --accent-dark:  #143d5c;
   /* 链接用标准学术蓝；visited 只做去饱和处理，保持同色系，
      不再用品红 —— 那是 Word 默认色，和"严肃"不沾边。
      visited 取中性冷灰而不是蓝灰：蓝灰在文章列表里像"褪色的浅蓝"，
-     整列读过的标题会显得发灰发脏；中性灰只表达"读过"，不带色相。 */
+     整列读过的标题会显得发灰发脏；中性灰只表达"读过"，不带色相。
+     明度再压到 #8b939c：和近黑正文拉开距离，一眼能分出读过与否。 */
   --link:         #0b5394;
-  --link-visited: #4b5563;
+  --link-visited: #8b939c;
   --rule:         #d8dde3;
   --rule-strong:  #b6bec7;
   --code-bg:      #f6f8fa;
@@ -122,10 +124,9 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: var(--paper-pad);
   background: var(--paper);
-  /* 原来是 0 0 4px 4px rgba(0,0,0,.3) 的重光晕，像贴纸。
-     换成两层：一层贴边细阴影定轮廓，一层大范围柔光定层次。 */
-  box-shadow: 0 1px 2px rgba(16, 24, 32, .10),
-              0 10px 28px rgba(16, 24, 32, .09);
+  /* 学术风：纸就是纸，不投影。用 1px 边线定轮廓就够了 ——
+     投影会让它看起来像一张"卡片"，而学术文档只需要是一页。 */
+  border: 1px solid var(--rule);
 }
 
 /* ---------- 4. Top navigation -------------------------------------------- */
@@ -138,7 +139,9 @@ img { max-width: 100%; height: auto; }
   gap: 6px 24px;
   margin: 0 0 34px;
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--accent);
+  /* 页眉只留一条细线。原来 2px 的蓝色粗线太像「网页 banner」，
+     学术文档的页眉是一条规则线，不是装饰。 */
+  border-bottom: 1px solid var(--rule-strong);
   text-align: left;
 }
 
@@ -147,10 +150,10 @@ img { max-width: 100%; height: auto; }
   font-size: 17px;
   font-weight: var(--w-head);
   letter-spacing: .3px;
-  color: var(--accent);
+  color: var(--ink);
 }
-.doc-brand:visited { color: var(--accent); }
-.doc-brand:hover { text-decoration: none; color: var(--accent-dark); }
+.doc-brand:visited { color: var(--ink); }
+.doc-brand:hover { text-decoration: none; color: var(--link); }
 
 .doc-nav {
   display: flex;
@@ -163,40 +166,33 @@ img { max-width: 100%; height: auto; }
   font-size: 14px;
 }
 .doc-nav a { color: var(--ink); }
-.doc-nav a:hover { color: var(--accent); text-decoration: none; }
+.doc-nav a:hover { color: var(--link); text-decoration: none; }
 
 /* ---------- 5. Home page -------------------------------------------------- */
 
-.site-head {
-  padding: 24px 0 34px;
-  text-align: center;
+/* 视觉隐藏但保留给读屏软件和搜索引擎（首页的 h1 用这个） */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.site-title {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 30px;
-  font-weight: var(--w-head);
-  line-height: 1.35;
-  letter-spacing: .5px;
-  color: var(--ink);
-}
-
-.site-tagline {
-  margin: 10px 0 0;
-  font-family: var(--sans);
-  font-size: 16px;
-  font-weight: var(--w-ui);
-  color: var(--accent);
-}
-
-.site-desc {
-  max-width: 660px;
-  margin: 12px auto 0;
-  font-size: 14.5px;
+/* 首页说明。左对齐，和下面的文章列表共用同一条左边线。
+   原来这里是居中的 30px 大标题 + 英文 tagline + 中文说明三行，
+   而「Neil'Blog」在导航栏里已经出现过一次 —— 同一个词 60px 内说两遍，
+   是首屏最明显的冗余。品牌识别交给导航栏，这里只留一句"这博客写什么"。 */
+.site-intro {
+  margin: 4px 0 0;
+  font-size: 15px;
   line-height: 1.8;
   color: var(--ink-soft);
-  text-align: center;
+  text-align: left;
 }
 
 .index-block { margin-top: 8px; }
@@ -237,23 +233,29 @@ img { max-width: 100%; height: auto; }
   padding-top: 0;
   border-top: 0;
 }
+/* 归档页第一个年份上方已经有 doc-rule，同样不要再叠一条 */
+.archive-list .year-title:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 
 .tag-cloud {
   margin: 0;
   text-align: left;
 }
 
-/* 标签原来是带边框 + 浅底的胶囊。一屏几十个时，那些小方框会碎成一片，
-   是"看着累"的主要来源之一。改成无框纯文字流：蓝色表示可点击，hover 才给下划线。 */
+/* 标签是「关键词」，不是按钮。学术文档里的关键词就是灰字，
+   可点击性靠 hover 提示，不靠颜色抢戏。 */
 .tag-link {
   display: inline-block;
   margin: 0 15px 6px 0;
   font-family: var(--sans);
   font-size: 13px;
   line-height: 1.9;
-  color: var(--accent);
+  color: var(--ink-soft);
 }
-.tag-link:visited { color: var(--accent); }
+.tag-link:visited { color: var(--ink-soft); }
 .tag-link:hover {
   color: var(--link);
   text-decoration: underline;
@@ -292,7 +294,15 @@ img { max-width: 100%; height: auto; }
 }
 .post-link:hover { color: var(--link); text-decoration: none; }
 
-.post-title { flex: 0 1 auto; }
+.post-title {
+  flex: 0 1 auto;
+  /* 浏览器只允许 :visited 改「颜色类」属性，不能加 content、不能改
+     text-decoration、不能加 border-style。所以这里先铺一条透明底线，
+     已读时只把颜色显出来 —— 「读过」于是有两重提示：标题变浅 + 一条淡底线。 */
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+.post-link:visited .post-title { border-bottom-color: var(--rule-strong); }
 
 .post-dots {
   position: relative;
@@ -322,7 +332,7 @@ img { max-width: 100%; height: auto; }
   margin: 1.2em 0;
   padding: .9em 1.2em;
   border: 1px dashed var(--rule-strong);
-  border-radius: 3px;
+  border-radius: 0;
   background: #f7f9fb;
   color: var(--ink-soft);
   font-size: 15px;
@@ -331,7 +341,7 @@ img { max-width: 100%; height: auto; }
 .empty-note code {
   padding: .05em .35em;
   border: 1px solid var(--code-border);
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--code-bg);
   font-family: var(--mono);
   font-size: .88em;
@@ -361,36 +371,25 @@ img { max-width: 100%; height: auto; }
   font-family: var(--sans);
   font-size: 16px;
   font-weight: var(--w-ui);
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 
-.doc-author {
+/* 作者 · 日期 合并成一行。原来作者、网址、日期各占一行，其中作者名和网址
+   （coldrainsnow / coldrainsnow.github.io）几乎是同一条信息说了两遍，
+   四行元信息把标题和正文推得很远。 */
+.doc-meta {
   margin: 16px 0 0;
-  font-size: 15px;
-  color: var(--ink);
-}
-
-/* 这行是「本站网址」，里面虽然是个 <a> 但语义上不是导航。
-   之前跟着链接默认色走成了蓝色，在标题下方抢戏 —— 改成灰，hover 才提示可点。 */
-.doc-affil {
-  margin: 1px 0 0;
-  font-size: 12.5px;
-  color: #9aa1a9;
-}
-.doc-affil a { color: inherit; }
-.doc-affil a:hover { color: var(--link); text-decoration: underline; }
-
-.doc-date {
-  margin: 10px 0 0;
   font-family: var(--sans);
   font-size: 13px;
   color: var(--ink-soft);
 }
-
-.doc-tags {
-  margin: 10px 0 0;
-  text-align: center;
+.doc-meta .doc-author { color: var(--ink); }
+.doc-meta .doc-sep {
+  margin: 0 7px;
+  color: var(--rule-strong);
 }
+/* 标签并进了这一行，字号跟元信息走，不再单独占一行 */
+.doc-meta .tag-link { margin: 0; }
 
 .doc-rule {
   max-width: var(--text-width);
@@ -401,16 +400,15 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- 8. Table of contents ----------------------------------------- */
 
-/* 目录原来是「全包围边框 + 3px 蓝条 + 浅底」，在第一屏占了近 250px，
-   而且四边框让它像个独立的盒子，比正文还重。减重：去掉外框、蓝条收细、
-   padding 和字号收紧，只留左侧竖线做锚点。 */
+/* 目录只留一条左侧竖线，去掉浅底色和外框 —— 论文的目录就是一段缩进列表，
+   不需要一个"盒子"把它框起来。 */
 .doc-toc {
   max-width: var(--text-width);
   margin: 0 auto 28px;
   padding: 0;
   border: 0;
-  border-left: 2px solid var(--accent);
-  background: #f8fafb;
+  border-left: 2px solid var(--rule-strong);
+  background: transparent;
   text-align: left;
 }
 .doc-toc[hidden] { display: none; }
@@ -431,7 +429,8 @@ img { max-width: 100%; height: auto; }
   content: "\25BE";
   float: right;
   letter-spacing: 0;
-  color: var(--ink-soft);
+  /* 折叠状态下这是唯一的"可点开"提示，不能太淡 */
+  color: var(--ink);
 }
 .doc-toc:not([open]) .toc-title::after { content: "\25B8"; }
 
@@ -515,22 +514,18 @@ img { max-width: 100%; height: auto; }
   scroll-margin-top: 24px;
 }
 
-/* `#` is the top level inside an article, so it carries the section rule that
-   used to sit on `##`. The scale then descends 22 → 19 → 17.5 → 16.5 → 15.5,
-   i.e. every level stays at or above the 16.5px body size — before this change
-   `###` was exactly body size and `####` was smaller than the body text.
-
-   配色层级也随字号递减：h1 最深（海军蓝）、h2 中（学术蓝）、h3 最浅（蓝灰），
-   越往下越贴近正文墨色。原来 h1 比 h2 还亮，和"一级最重"的直觉相反。 */
+/* 配色层级随字号递减，但全部落在「墨色」一族：h1 纯墨、h2 纯墨、h3 深灰。
+   原来三级都是蓝色系，页面上蓝色既表示「可点击」又表示「标题」，
+   语义就糊了。现在蓝色只属于链接，标题靠字号和字重分层。 */
 .doc-body h1 {
   margin: 2em 0 .8em;
   padding-bottom: .3em;
   border-bottom: 1px solid var(--rule);
   font-size: 22px;
-  color: var(--accent-dark);
+  color: var(--ink);
 }
-.doc-body h2 { margin: 1.8em 0 .7em; font-size: 19px; color: var(--accent); }
-.doc-body h3 { margin: 1.6em 0 .6em; font-size: 17.5px; color: #2a4a63; }
+.doc-body h2 { margin: 1.8em 0 .7em; font-size: 20px; color: var(--ink); }
+.doc-body h3 { margin: 1.6em 0 .6em; font-size: 17.5px; color: #3f4650; }
 .doc-body h4 { margin: 1.4em 0 .5em; font-size: 16.5px; color: var(--ink); }
 .doc-body h5,
 .doc-body h6 { margin: 1.2em 0 .5em; font-size: 15.5px; color: var(--ink-soft); }
@@ -541,13 +536,15 @@ img { max-width: 100%; height: auto; }
   padding-left: 2.2em;
 }
 .doc-body li { margin: .3em 0; }
-.doc-body li::marker { color: var(--accent); }
+.doc-body li::marker { color: var(--ink-soft); }
 
 .doc-body a { text-decoration: none; }
 .doc-body a:hover { text-decoration: underline; }
 
 .doc-body mark { padding: 0 .15em; background: var(--mark-bg); }
-.doc-body strong { color: #11151a; font-weight: var(--w-head); }
+/* 加粗只靠字重，不再额外加深颜色 —— 论文里的强调就是同色加粗，
+   比正文更黑的字会让段落出现"斑点"。 */
+.doc-body strong { color: inherit; font-weight: var(--w-head); }
 .doc-body hr {
   margin: 2em 0;
   border: 0;
@@ -556,7 +553,7 @@ img { max-width: 100%; height: auto; }
 
 .doc-body .filepath {
   padding: .05em .32em;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--code-bg);
   font-family: var(--mono);
   font-size: .88em;
@@ -567,7 +564,7 @@ img { max-width: 100%; height: auto; }
 .doc-body code {
   padding: .1em .35em;
   border: 1px solid var(--code-border);
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--code-bg);
   font-family: var(--mono);
   font-size: .875em;
@@ -579,7 +576,7 @@ img { max-width: 100%; height: auto; }
   padding: .9em 1.1em;
   overflow-x: auto;
   border: 1px solid var(--code-border);
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--code-bg);
   font-family: var(--mono);
   font-size: 13.5px;
@@ -601,7 +598,7 @@ img { max-width: 100%; height: auto; }
   margin: 1.1em 0;
   overflow: hidden;
   border: 1px solid var(--code-border);
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--code-bg);
 }
 
@@ -666,55 +663,65 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- 11. Tables, quotes, prompts, images -------------------------- */
 
+/* 三线表（booktabs 风格）：顶线 + 表头线 + 底线，没有竖线、没有斑马纹。
+   这是学术排版最明显的标志之一 —— 原来的全网格表格是网页/Excel 的观感，
+   线一多，表格就比正文还吵。 */
 .doc-body table {
   width: 100%;
-  margin: 1.2em 0;
+  margin: 1.4em 0;
   border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   font-size: .95em;
 }
 .doc-body th,
 .doc-body td {
-  padding: .45em .75em;
-  border: 1px solid var(--rule-strong);
+  padding: .5em .85em;
+  border: 0;
   text-align: left;
 }
 .doc-body thead th {
-  background: #eef1f4;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
   font-family: var(--sans);
+  font-weight: var(--w-head);
   font-size: .95em;
 }
-.doc-body tbody tr:nth-child(even) { background: #f8fafb; }
+.doc-body tbody tr:nth-child(even) { background: transparent; }
 
+/* 引用块：论文里的引文就是缩进 + 一条竖线，不需要底色 */
 .doc-body blockquote {
   margin: 1.2em 0;
   padding: .55em 1.2em;
-  border-left: 3px solid var(--accent);
-  background: #f7f9fb;
-  color: #4a5158;
+  border-left: 2px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-soft);
 }
 .doc-body blockquote p { margin: .35em 0; }
 
+/* 提示框同理：只留左侧色条表示语义，去掉浅底色。
+   带底色的色块在学术文档里很跳，像网页组件而不像正文的一部分。 */
 .doc-body .prompt-tip,
 .doc-body .prompt-info,
 .doc-body .prompt-warning,
 .doc-body .prompt-danger {
   margin: 1.2em 0;
   padding: .7em 1.1em;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 2px 2px 0;
-  background: #f1f6fa;
+  border-left: 3px solid var(--rule-strong);
+  border-radius: 0;
+  background: transparent;
 }
-/* tip 走青绿、info 走蓝，否则两个蓝色块在页面上分不出来 */
-.doc-body .prompt-tip     { border-left-color: #0f6b73; background: #f0f7f7; }
-.doc-body .prompt-info    { border-left-color: #2f6fb0; background: #eff5fb; }
-.doc-body .prompt-warning { border-left-color: #b8860b; background: #fdf8e9; }
-.doc-body .prompt-danger  { border-left-color: #b03a2e; background: #fbf1ef; }
+/* tip 走青绿、info 走蓝，否则两个蓝色条在页面上分不出来 */
+.doc-body .prompt-tip     { border-left-color: #0f6b73; }
+.doc-body .prompt-info    { border-left-color: #2f6fb0; }
+.doc-body .prompt-warning { border-left-color: #b8860b; }
+.doc-body .prompt-danger  { border-left-color: #b03a2e; }
 
 .doc-body img {
   display: block;
   margin: 1.2em auto;
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .doc-body figcaption {
@@ -764,20 +771,19 @@ img { max-width: 100%; height: auto; }
   height: 40px;
   padding: 0;
   border: 1px solid var(--rule-strong);
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--paper);
-  color: var(--accent);
+  color: var(--ink-soft);
   font-family: var(--sans);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
   opacity: 0;
   visibility: hidden;
   transition: opacity .25s ease, visibility .25s ease;
 }
 #back-to-top.is-visible { opacity: 1; visibility: visible; }
-#back-to-top:hover { background: var(--accent); color: #fff; }
+#back-to-top:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* ---------- 14. Responsive ----------------------------------------------- */
 
@@ -790,7 +796,6 @@ img { max-width: 100%; height: auto; }
 
 @media (max-width: 720px) {
   body { font-size: 15.5px; }
-  .site-title { font-size: 24px; }
   .doc-title { font-size: 21px; }
   .doc-body { font-size: 15.5px; }
   .doc-navbar { margin-bottom: 26px; }

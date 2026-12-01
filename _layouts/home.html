@@ -4,15 +4,17 @@ layout: default
 <div class="paper paper--home">
   {% include doc-navbar.html %}
 
-  <header class="site-head">
-    <h1 class="site-title">{{ site.title }}</h1>
-    {%- if site.tagline -%}
-      <p class="site-tagline">{{ site.tagline }}</p>
-    {%- endif -%}
-    {%- if site.description -%}
-      <p class="site-desc">{{ site.description }}</p>
-    {%- endif -%}
-  </header>
+  {%- comment -%}
+    首页不再放大标题：导航栏左侧已经有一个「Neil'Blog」，同一个词在 60px 内
+    出现两次是页面上最明显的冗余。品牌识别交给导航栏，首屏直接从说明和内容开始。
+    tagline 也一并去掉 —— 它和 description 回答的是同一个问题。
+
+    但页面仍然需要一个 h1（语义结构 + 读屏软件 + SEO），所以留一个视觉隐藏的。
+  {%- endcomment -%}
+  <h1 class="visually-hidden">{{ site.title }}</h1>
+  {%- if site.description -%}
+    <p class="site-intro">{{ site.description }}</p>
+  {%- endif -%}
 
   <section class="index-block">
     <h2 class="sec-title">文章索引</h2>

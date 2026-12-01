@@ -95,8 +95,15 @@
 
       tocLinks = { links: links, linkById: linkById };
       toc.hidden = false;
-      /* long articles start collapsed so the TOC never buries the content */
-      toc.open = headings.length <= 12;
+      /* 一律默认折叠。目录是「需要时才用」的导航，不是正文的一部分；
+         之前 <=12 节就自动展开，7 节的短文也会把第一屏占掉近 250px。 */
+      toc.open = false;
+
+      /* 折叠后只剩一行标题，把节数标出来，否则读者不知道里面装了多少 */
+      var tocTitle = toc.querySelector('.toc-title');
+      if (tocTitle) {
+        tocTitle.textContent = '目 录 · ' + headings.length + ' 节';
+      }
     }
 
     /* ---- highlight the section currently being read ----

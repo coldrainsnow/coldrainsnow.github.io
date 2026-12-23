@@ -1,61 +1,39 @@
 ---
 layout: default
 ---
-{%- assign author_name = site.social.name | default: site.title -%}
-<div class="paper paper--doc">
-  {% include doc-navbar.html %}
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+      {%- for tag in page.tags -%}
+        {%- assign tag_slug = tag | slugify -%}
+        <a class="tag" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">{{ tag }}</a>
+      {%- endfor -%}
+    </p>
+  </header>
 
-  <article class="doc" itemscope itemtype="http://schema.org/BlogPosting">
-    <header class="doc-head">
-      <h1 class="doc-title" itemprop="headline">{{ page.title }}</h1>
-      {%- if page.subtitle -%}
-        <p class="doc-subtitle">{{ page.subtitle }}</p>
-      {%- endif -%}
-      {%- comment -%}
-        作者 / 日期 合并成一行。原来作者、网址、日期各占一行，其中作者名和
-        网址（coldrainsnow / coldrainsnow.github.io）几乎是同一条信息重复了两次，
-        四行元信息把标题和正文推得很远。
-      {%- endcomment -%}
-      <p class="doc-meta">
-        <span class="doc-author" itemprop="author">{{ author_name }}</span>
-        <span class="doc-sep" aria-hidden="true">·</span>
-        <time class="doc-date" itemprop="datePublished"
-              datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time>
-        {%- for tag in page.tags -%}
-          {%- assign tag_url = tag | slugify | url_encode | prepend: '/tags/' | append: '/' -%}
-          <span class="doc-sep" aria-hidden="true">·</span>
-          <a class="tag-link" href="{{ tag_url | relative_url }}">{{ tag }}</a>
-        {%- endfor -%}
-      </p>
-    </header>
+  {%- if page.toc %}
+  <details class="toc">
+    <summary>目录</summary>
+    {{ page.toc }}
+  </details>
+  {%- endif %}
 
-    <hr class="doc-rule" />
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
 
-    <details class="doc-toc" id="doc-toc" hidden>
-      <summary class="toc-title">目 录</summary>
-      <nav class="toc-body" aria-label="目录">
-        <ol class="toc-list" id="doc-toc-list"></ol>
-      </nav>
-    </details>
+<nav class="post-nav" aria-label="相邻文章">
+  {%- if page.previous %}
+  <a class="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>
+  {%- endif %}
+  {%- if page.next %}
+  <a class="next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>
+  {%- endif %}
+</nav>
 
-    <div class="doc-body" id="doc-body" itemprop="articleBody">
-      {{ content }}
-    </div>
-
-    <footer class="doc-foot">
-      <div class="doc-pager">
-        {%- if page.previous -%}
-          <a class="pager-prev" href="{{ page.previous.url | relative_url }}">&larr; <span class="pager-title">{{ page.previous.title }}</span></a>
-        {%- else -%}
-          <span class="pager-empty"></span>
-        {%- endif -%}
-        {%- if page.next -%}
-          <a class="pager-next" href="{{ page.next.url | relative_url }}"><span class="pager-title">{{ page.next.title }}</span> &rarr;</a>
-        {%- else -%}
-          <span class="pager-empty"></span>
-        {%- endif -%}
-      </div>
-      <p class="doc-copy"><a href="{{ '/' | relative_url }}">返回文章索引</a></p>
-    </footer>
-  </article>
-</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"datePublished":{{ page.date | date_to_xmlschema | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"author":{"@type":"Person","name":{{ site.author.name | jsonify }}}}
+</script>

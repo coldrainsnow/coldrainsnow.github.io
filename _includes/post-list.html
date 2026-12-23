@@ -1,0 +1,14 @@
+{%- assign by_year = include.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+{%- for year in by_year %}
+<section class="year">
+  <h2 class="year-title">{{ year.name }}</h2>
+  <ul class="post-list">
+    {%- for post in year.items %}
+    <li class="post-item">
+      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <time class="post-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%m-%d' }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
